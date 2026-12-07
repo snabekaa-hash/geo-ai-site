@@ -138,6 +138,81 @@ dialog::backdrop{background:#021c26b3}
 @media(max-width:860px){.hgrid,.tutor{grid-template-columns:minmax(0,1fr)}.globe{max-width:360px;margin-top:20px}}
 @media(max-width:600px){.nav nav{display:none}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:12px}.tag{font-size:12px}.tag.t1{left:0}.tag.t3{left:-2%}.tag.t2,.tag.t4{right:0}}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none}*{transition:none!important;scroll-behavior:auto}}
+
+/* games 2.0 */
+.snd{border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:99px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600}
+.bd{border:2px solid var(--line)!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.muted{color:var(--mute)}.small{font-size:13px}
+.mb{position:relative}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px}
+.combo{transition:.2s}.combo.on{background:var(--sand);color:#3b2a00;transform:scale(1.08)}
+.hearts{display:inline-flex;gap:4px}.hearts i{width:20px;height:18px;background:var(--coral);clip-path:path('M10 18 L2 9.5 A4.6 4.6 0 0 1 10 3.6 A4.6 4.6 0 0 1 18 9.5 Z');transition:.3s}.hearts i.lost{background:var(--line);transform:scale(.8)}
+.timer{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:16px}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--leaf));transition:width .1s linear}.timer i.low{background:var(--coral);animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.5}}
+.opt{display:flex;gap:12px;align-items:center;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-family:Montserrat}
+.opt.ok{animation:pop .35s}.opt.gone{opacity:.25}
+@keyframes pop{50%{transform:scale(1.04)}}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bump{animation:pop .35s}
+.popt{position:absolute;transform:translateX(-50%);font:900 26px Montserrat;pointer-events:none;animation:up 1s forwards;z-index:5;white-space:nowrap}
+.popt.good{color:var(--leaf)}.popt.bad{color:var(--coral)}
+@keyframes up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-60px)}}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.intro .rules{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin:10px 0}
+.fld input,.fld select{min-height:46px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px;font-weight:400}
+.fld input[type=range]{padding:0;border:0;accent-color:var(--coral)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.lvl{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;min-height:80px}
+.lvl b{font-family:Montserrat;font-size:16px}.lvl small{color:var(--mute);font-size:12px;text-align:center}
+.lvl:hover:not(:disabled){border-color:var(--coral);transform:translateY(-2px)}.lvl:disabled{opacity:.5;cursor:not-allowed}
+.stars{display:flex;justify-content:center;gap:10px;margin-bottom:6px}.stars i{width:52px;height:52px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stars i.on{background:var(--sand);animation:star .5s backwards}@keyframes star{from{transform:scale(0) rotate(-90deg)}}
+.end .row{justify-content:center}
+.clue{display:flex;gap:10px;align-items:baseline}.clue b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ocean2);color:#fff;display:grid;place-items:center;font-size:13px}
+.clue.new{animation:fade .4s}
+.bin.over{border-color:var(--teal);background:#14a3a814}
+.bin{cursor:pointer}
+.it{cursor:grab}
+.mem{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card3{border:0;background:none;padding:0;aspect-ratio:1.1;perspective:700px;cursor:pointer}
+.card3 .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card3.open .in,.card3.done .in{transform:rotateY(180deg)}
+.card3 .f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:6px;font-size:13px;font-weight:600;line-height:1.2;text-align:center}
+.card3 .back{background:radial-gradient(circle at 30% 30%,var(--teal),var(--ocean));box-shadow:inset 0 0 0 3px #ffffff30}
+.card3 .back::after{content:"";width:40%;height:40%;border-radius:50%;border:2px solid #ffffff70;box-shadow:inset 0 0 0 6px #ffffff18}
+.card3 .front{background:var(--card);color:var(--ink);border:2px solid var(--teal);transform:rotateY(180deg)}
+.card3 .front.term{font:800 15px Montserrat;color:var(--ocean2)}
+.card3.done .front{border-color:var(--leaf);background:#2fa36b22}
+.board-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 24px #06384b0f}
+.bhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ocean2);border-color:var(--ocean2);color:#fff}
+.board{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.board li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.board li .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board li .lv{color:var(--mute);font-size:13px;white-space:nowrap}
+.board li b{font-family:Montserrat;font-size:18px}.board li.empty{justify-content:center;color:var(--mute)}
+.pl{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card)}
+.pl.p1{background:var(--sand);color:#3b2a00}.pl.p2{background:#cfd8dc;color:#263238}.pl.p3{background:#e0a46b;color:#3b2a00}
+.demo-b{margin-top:14px}
+.cv{display:block;width:100%;border-radius:14px;background:var(--soft)}
+svg.cv{height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:6px 0}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.meter{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px;font-weight:600}.meter .bar{flex:1;margin:0}.meter b{min-width:48px;text-align:right}
+.alert{border-radius:12px;padding:10px 14px;background:#f4c56a2e;font-weight:600;font-size:15px}.alert:empty{display:none}.alert.bad{background:#e8484f22}.alert.good{background:#2fa36b22}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:12px 0}
+.kpis div{background:var(--soft);border-radius:12px;padding:10px 14px}.kpis small{display:block;color:var(--mute);font-size:13px}.kpis b{font:800 18px Montserrat}
+.fig{position:relative;min-height:280px}.fig svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.setbox{max-width:720px;margin-top:20px}
+.sform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.sform a{color:var(--ocean2)}
+@media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.card3 .f{font-size:11px}.lvls{grid-template-columns:minmax(0,1fr)}.snd{display:none}}
+@media(prefers-reduced-motion:reduce){.card3 .in{transition:none}.popt,.stars i.on,.opt.ok,.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -155,7 +230,8 @@ dialog::backdrop{background:#021c26b3}
 
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="34" height="34" style="color:var(--sand)"><use href="#globe"/></svg><span>GeoAI<small>География және ЖИ</small></span></a>
-<nav><a href="#games">Ойындар</a><a href="#apps">ЖИ географияда</a><a href="#tutor">ЖИ көмекші</a><a href="#author">Автор</a></nav>
+<nav><a href="#games">Ойындар</a><a href="#rating">Рейтинг</a><a href="#apps">ЖИ географияда</a><a href="#tutor">ЖИ көмекші</a><a href="#settings" class="srv" hidden>Баптаулар</a></nav>
+<button class="snd" id="snd" type="button">Дыбыс</button>
 <div class="xp"><svg width="16" height="16"><use href="#medal"/></svg><span id="xp">0 XP · 1 деңгей</span></div>
 </div></header>
 
@@ -200,6 +276,11 @@ dialog::backdrop{background:#021c26b3}
 </div>
 </div></section>
 
+<section class="band" id="rating" style="padding-top:0"><div class="wrap">
+<div class="board-card"><div class="bhead"><div><h2>Үздіктер тақтасы</h2><p class="muted" id="bscope"></p></div>
+<div class="tabs" id="btabs" role="tablist"><button data-b="quiz" aria-selected="true">Викторина</button><button data-b="clue" aria-selected="false">Белгілер</button><button data-b="sort" aria-selected="false">Сұрыптау</button><button data-b="mem" aria-selected="false">Мемори</button></div></div>
+<ol class="board" id="board"></ol></div></div></section>
+
 <section class="band soft" id="apps"><div class="wrap">
 <h2>Жасанды интеллект географияда</h2>
 <p class="lead">ЖИ бүгінде ғалымдарға, қала жоспарлаушыларға және фермерлерге Жерді жылдам әрі дәл зерттеуге көмектеседі. Міне, негізгі алты бағыт.</p>
@@ -223,132 +304,16 @@ dialog::backdrop{background:#021c26b3}
 <form class="ask" id="af"><input id="ai" placeholder="Сұрағыңды жаз…" aria-label="Сұрақ"><button class="btn b1" id="ab">Жіберу</button></form></div>
 </div></section>
 
+<section class="band srv" id="settings" hidden><div class="wrap">
+<h2>Баптаулар</h2><p class="lead">Мұғалімге арналған бөлім: Gemini кілтінің мерзімі өтсе, жаңасын осы жерде қоясыз. Кіру үшін мұғалімнің құпия сөзі керек.</p>
+<div id="setbox" class="setbox"><p class="muted">Жүктелуде…</p></div>
+</div></section>
+
 <footer><div class="wrap"><span><b style="color:#fff">GeoAI</b> · География және жасанды интеллект: жаңа мүмкіндіктер кеңістігі</span><span>Авторы: Оразалы Гүлдерайым Ержанқызы, «№38 қазақ орта мектебі» КММ, география пәні мұғалімі</span></div></footer>
 
 <dialog id="dlg"><div class="mh"><h3 id="dt"></h3><button class="x" id="dx" aria-label="Жабу">×</button></div><div class="mb" id="db"></div></dialog>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const APPS=[
-["Спутник суреттерін талдау","Нейрожелілер ғарыштан түсірілген мыңдаған суретті секундтарда қарап, орман, егістік, су айдындары мен қалаларды автоматты түрде ажыратады.","Мысал: Арал теңізінің әр жылдардағы суреттерін салыстырып, су айдынының өзгерісін бақылау."],
-["Ауа райы мен климат болжамы","ЖИ атмосфера деректерінің үлкен көлемін өңдеп, жауын-шашын, температура және дауыл қаупін жылдамырақ болжауға көмектеседі.","Мысал: аптап ыстық пен аяз туралы алдын ала ескерту."],
-["Төтенше жағдай мониторингі","Су тасқыны, дала өрті, жер сілкінісі сияқты қауіптерді ерте анықтап, зардап шеккен аумақтарды картаға түсіреді.","Мысал: көктемгі су тасқыны кезінде су басқан аумақты спутник арқылы бағалау."],
-["Ақылды қала және көлік","Сенсорлар мен ЖИ көлік ағынын, ауа сапасын және энергия тұтынуды талдап, қаланы жоспарлауға көмектеседі.","Мысал: кептелісті азайту үшін бағдаршамдарды бейімдеу."],
-["Ауыл шаруашылығы","Дрондар мен серіктерден келген деректер бойынша ЖИ егіннің жағдайын, топырақ ылғалдылығын және өнімділікті бағалайды.","Мысал: дала аймақтарындағы бидай алқаптарын бақылау."],
-["Экология және табиғатты қорғау","ЖИ мұздықтардың еруін, ормандардың азаюын және жабайы жануарлардың қоныс аударуын бақылауға мүмкіндік береді.","Мысал: Іле Алатауы мұздықтарының өзгерісін зерттеу."]];
-$('#appl').innerHTML=APPS.map((a,i)=>`<div class="app"><div class="n">${i+1}-бағыт</div><h3>${a[0]}</h3><p>${a[1]}</p><div class="ex">${a[2]}</div></div>`).join('');
-
-let D={
-quiz:[
-["ГАЖ қысқартуы нені білдіреді?",["Геоақпараттық жүйе","Географиялық атлас жинағы","Ғаламдық ауа жүйесі","Жер асты жылу жүйесі"]],
-["Жерді ғарыштан суретке түсіретін құрылғы қалай аталады?",["Жасанды серік (спутник)","Барометр","Теодолит","Флюгер"]],
-["Машиналық оқыту дегеніміз не?",["Компьютердің деректерден өздігінен үйренуі","Компьютерді жөндеу","Карта сызу құралы","Ауа райы станциясы"]],
-["GPS жүйесі не үшін қажет?",["Нысанның орнын анықтау үшін","Жер сілкінісін тоқтату үшін","Топырақты суару үшін","Таулардың биіктігін өзгерту үшін"]],
-["Қашықтықтан зондтау дегеніміз не?",["Нысандарды ғарыштан немесе әуеден зерттеу","Жер астын бұрғылау","Өзен суын сүзу","Кітаптан мәлімет іздеу"]],
-["ЖИ ауа райын болжағанда нені талдайды?",["Атмосфера деректерінің үлкен көлемін","Тек күнтізбені","Оқулықтағы суреттерді","Кездейсоқ сандарды"]],
-["Арал теңізінің тартылуын қалай бақылауға болады?",["Әр жылдардағы спутник суреттерін салыстыру арқылы","Тек ауызша әңгіме арқылы","Глобусты айналдыру арқылы","Компас арқылы"]],
-["Географияда дрон не үшін қолданылады?",["Жерді жоғарыдан түсіріп, нақты карта жасау үшін","Тек ойын үшін","Хат тасу үшін ғана","Күн энергиясын жинау үшін"]],
-["Big Data (үлкен деректер) дегеніміз не?",["Өте үлкен көлемдегі ақпарат","Үлкен өлшемді карта","Ауыр компьютер","Үлкен кітапхана"]],
-["«Ақылды қала» жобасында ЖИ нені басқарады?",["Көлік ағыны мен энергия тұтынуды","Тау жоталарын","Мұхит ағыстарын","Жер қыртысын"]]],
-clue:[
-["Спутник",["Ол ғарышта ұшады","Жерді айналып жүреді","Суреттер мен сигнал жібереді","GPS пен ауа райы болжамы оған тәуелді"]],
-["ГАЖ",["Бұл компьютерлік жүйе","Карталармен жұмыс істейді","Кеңістіктік деректерді қабат-қабат сақтайды","Қысқартылған атауы үш әріптен тұрады"]],
-["Арал теңізі",["Қазақстан мен Өзбекстан шекарасында орналасқан","Бұрын әлемдегі ірі көлдердің бірі болған","Суы күрт азайып, экологиялық апатқа ұшырады","Солтүстік бөлігін Көкарал бөгеті сақтап қалды"]],
-["Нейрожелі",["Жасанды интеллекттің бір түрі","Адам миының жұмысына ұқсас құрылған","Мысалдардан үйренеді","Суреттегі нысандарды тани алады"]],
-["Дрон",["Ұшқышы жоқ","Қашықтан басқарылады","Камерасы бар","Жерді жоғарыдан түсіріп, карта жасауға көмектеседі"]]],
-sort:[["ЖИ технологиялары",["Нейрожелі","Чат-бот","Машиналық оқыту","Компьютерлік көру"]],["Қазақстанның табиғи нысандары",["Каспий теңізі","Іле Алатауы","Ертіс өзені","Балқаш көлі"]],["Табиғи құбылыстар",["Жер сілкінісі","Су тасқыны","Құрғақшылық","Дауыл"]]],
-mem:[["ГАЖ","Геоақпараттық жүйе"],["GPS","Орынды анықтау жүйесі"],["Спутник","Ғарыштан түсірілім"],["Дрон","Ұшқышсыз ұшу аппараты"],["Нейрожелі","Миға ұқсас ЖИ моделі"],["Big Data","Үлкен көлемді деректер"]]};
-let topicName="География және жасанды интеллект";
-
-let xp=0;try{xp=+localStorage.getItem('geoai-xp')||0}catch(e){}
-const showXP=()=>{$('#xp').textContent=`${xp} XP · ${1+Math.floor(xp/100)} деңгей`};
-const addXP=n=>{xp+=n;try{localStorage.setItem('geoai-xp',xp)}catch(e){}showXP()};showXP();
-
-const dlg=$('#dlg'),db=$('#db');let timer=null;
-const stop=()=>{clearInterval(timer);timer=null};
-$('#dx').onclick=()=>{stop();dlg.close()};dlg.addEventListener('close',stop);
-const open=(t)=>{$('#dt').textContent=t;if(!dlg.open)dlg.showModal()};
-const endScreen=(score,msg,again)=>{stop();db.innerHTML=`<div class="end"><div class="big">${score}</div><p style="margin:8px 0 20px">${esc(msg)}</p><button class="btn b1" id="ag">Қайта ойнау</button> <button class="btn b2" style="border:2px solid var(--line)" id="cl">Жабу</button></div>`;$('#ag').onclick=again;$('#cl').onclick=()=>dlg.close()};
-
-function quiz(){open('Викторина · '+topicName);const Q=shuf(D.quiz);let i=0,score=0,streak=0,t=20;
-const show=()=>{stop();if(i>=Q.length)return endScreen(score,`${Q.length} сұрақтың ішінен ұпай жинадың!`,quiz);
-const [q,o]=Q[i];const right=o[0];const opts=shuf(o);t=20;
-db.innerHTML=`<div class="stats"><span class="stat">${i+1}/${Q.length}</span><span class="stat">Ұпай: ${score}</span><span class="stat">Серия: ${streak}</span><span class="stat" id="tm">⏱ ${t}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${esc(q)}</div><div class="opts">${opts.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div>`;
-const bs=[...db.querySelectorAll('.opt')];
-const pick=(b)=>{stop();bs.forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('ok')});
-if(b&&b.textContent===right){streak++;const p=10+Math.min(streak,5)*2;score+=p;addXP(5)}else{streak=0;if(b)b.classList.add('no')}
-setTimeout(()=>{i++;show()},1100)};
-bs.forEach(b=>b.onclick=()=>pick(b));
-timer=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent='⏱ '+t;if(t<=0)pick(null)},1000)};show()}
-
-function clue(){open('Белгілер арқылы тап');const C=shuf(D.clue);let i=0,score=0;
-const show=()=>{if(i>=C.length)return endScreen(score,'Белгілер ойыны аяқталды!',clue);
-const [ans,cl]=C[i];let shown=1;const opts=shuf([ans,...shuf(D.clue.filter(c=>c[0]!==ans).map(c=>c[0])).slice(0,3)]);
-const render=()=>{db.innerHTML=`<div class="stats"><span class="stat">${i+1}/${C.length}</span><span class="stat">Ұпай: ${score}</span><span class="stat">Қазір тапсаң: +${(cl.length-shown+1)*5}</span></div><div class="q">Бұл не?</div>${cl.slice(0,shown).map((c,k)=>`<div class="clue"><b>${k+1}.</b> ${esc(c)}</div>`).join('')}
-<div style="margin:14px 0">${shown<cl.length?'<button class="btn b2" style="border:2px solid var(--line)" id="more">Келесі белгі</button>':''}</div><div class="opts">${opts.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div>`;
-const m=$('#more');if(m)m.onclick=()=>{shown++;render()};
-db.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{db.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add('ok')});
-if(b.textContent===ans){score+=(cl.length-shown+1)*5;addXP(5)}else b.classList.add('no');setTimeout(()=>{i++;show()},1200)})};render()};show()}
-
-function sort(){open('Сұрыптау');const items=shuf(D.sort.flatMap((g,gi)=>g[1].map(w=>({w,gi}))));const placed=D.sort.map(()=>[]);let sel=null,score=0,errors=0;
-const render=()=>{const left=items.filter(x=>!x.p);if(!left.length){addXP(Math.max(5,30-errors*5));return endScreen(score,`Барлығы орнында! Қате саны: ${errors}`,sort)}
-db.innerHTML=`<div class="stats"><span class="stat">Ұпай: ${score}</span><span class="stat">Қате: ${errors}</span></div><p style="color:var(--mute);margin-bottom:12px">Алдымен сөзді таңда, сосын оны тиісті топқа бас.</p><div class="pool">${left.map((x,k)=>`<button class="it ${sel===x?'sel':''}" data-k="${items.indexOf(x)}">${esc(x.w)}</button>`).join('')}</div>
-<div class="bins">${D.sort.map((g,gi)=>`<button class="bin" data-g="${gi}"><b>${esc(g[0])}</b>${placed[gi].map(p=>`<span class="${p.bad?'no':''}">${esc(p.w)}</span>`).join('')}</button>`).join('')}</div>`;
-db.querySelectorAll('.it').forEach(b=>b.onclick=()=>{sel=items[+b.dataset.k];render()});
-db.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{if(!sel)return;const g=+b.dataset.g;if(g===sel.gi){sel.p=1;placed[g].push({w:sel.w});score+=10}else{errors++;placed[g].push({w:sel.w,bad:1});setTimeout(()=>{placed[g]=placed[g].filter(p=>!p.bad);render()},700)}sel=null;render()})};render()}
-
-function mem(){open('Мемори');const cards=shuf(D.mem.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let opened=[],done=0,moves=0,sec=0,lock=false;
-const render=()=>{db.innerHTML=`<div class="stats"><span class="stat">Жүріс: ${moves}</span><span class="stat" id="ms">⏱ ${sec} с</span><span class="stat">Жұп: ${done}/${D.mem.length}</span></div><div class="mem">${cards.map((c,k)=>`<button class="tile ${c.d?'done':c.o?'open':''}" data-k="${k}">${c.o||c.d?esc(c.t):'?'}</button>`).join('')}</div>`;
-db.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.k];if(lock||c.o||c.d)return;c.o=1;opened.push(c);
-if(opened.length===2){moves++;const [a,z]=opened;if(a.i===z.i){a.d=z.d=1;a.o=z.o=0;done++;opened=[];addXP(3);if(done===D.mem.length){render();return setTimeout(()=>endScreen(Math.max(10,100-moves*3-sec),`${moves} жүріс, ${sec} секунд`,mem),600)}}
-else{lock=true;setTimeout(()=>{a.o=z.o=0;opened=[];lock=false;render()},900)}}render()})};
-stop();timer=setInterval(()=>{sec++;const e=$('#ms');if(e)e.textContent='⏱ '+sec+' с'},1000);render()}
-const G={quiz,clue,sort,mem};
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>G[b.dataset.g]());
-
-// AI (Gemini, server-side proxy at /api/ai)
-const api=async body=>{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===429?'rate_limited':'err',detail:j.error||('HTTP '+r.status)};return j};
-const sampleFn=async(msgs,opts={})=>{const j=await api({messages:typeof msgs==='string'?[{role:'user',content:msgs}]:msgs});return{text:j.text||''}};
-sampleFn.json=async p=>{const j=await api({messages:[{role:'user',content:p}],json:true});let t=String(j.text||'').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch(e){throw{code:'bad'}}};
-const need=async()=>sampleFn;
-const errMsg=e=>e&&e.code==='rate_limited'?'Сұраныс көп болып кетті, біраздан соң қайталап көріңіз.':'ЖИ қазір қолжетімсіз. Дайын ойындар жұмыс істей береді.'+(e&&e.detail?' ('+e.detail+')':'');
-
-$('#tf').addEventListener('submit',async ev=>{ev.preventDefault();const t=$('#ti').value.trim();if(!t){$('#tn').textContent='Алдымен тақырыпты жазыңыз.';return}
-const btn=$('#tb');btn.disabled=true;$('#tn').textContent='ЖИ ойындарды дайындап жатыр…';
-try{const s=await need();
-const prompt=`Сен 7–11 сынып оқушыларына арналған география мұғалімісің. Тақырып: "${t}". Тек қазақ тілінде, фактілері дұрыс, мектеп деңгейіне сай материал жаса. Тек JSON қайтар, мына пішінде:
-{"quiz":[["сұрақ",["дұрыс жауап","қате","қате","қате"]]] (дәл 8 сұрақ, бірінші нұсқа әрқашан дұрыс),
-"clue":[["жауап (1-3 сөз)",["белгі1","белгі2","белгі3","белгі4"]]] (5 элемент, белгілер қиыннан оңайға),
-"sort":[["топ атауы",["сөз","сөз","сөз","сөз"]]] (дәл 3 топ, әрқайсында 4 сөз, сөздер қайталанбасын),
-"mem":[["термин","қысқа анықтама (4 сөзге дейін)"]] (дәл 6 жұп)}`;
-const r=await s.json(prompt);
-if(!r||!Array.isArray(r.quiz)||!Array.isArray(r.clue)||!Array.isArray(r.sort)||!Array.isArray(r.mem))throw{code:'bad'};
-const okQ=r.quiz.filter(q=>q&&typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length>=2);
-const okC=r.clue.filter(c=>c&&typeof c[0]==='string'&&Array.isArray(c[1])&&c[1].length);
-const okS=r.sort.filter(g=>g&&typeof g[0]==='string'&&Array.isArray(g[1])&&g[1].length).slice(0,4);
-const okM=r.mem.filter(m=>m&&m[0]&&m[1]).slice(0,8);
-if(okQ.length<3||okC.length<2||okS.length<2||okM.length<3)throw{code:'bad'};
-D={quiz:okQ,clue:okC,sort:okS,mem:okM};topicName=t;
-$('#tn').textContent=`Дайын! 4 ойын «${t}» тақырыбына бейімделді. Ойынды таңдаңыз.`;
-}catch(e){$('#tn').textContent=e&&e.code==='bad'?'ЖИ жауабы толық болмады, қайталап көріңіз.':errMsg(e)}
-btn.disabled=false});
-
-const hist=[];const log=$('#log');
-const bubble=(cls,txt)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
-const SYS='Сен «GeoAI» платформасының ЖИ көмекшісісің. 7–11 сынып оқушыларына география және жасанды интеллект туралы қазақ тілінде, қарапайым, қысқа (5-8 сөйлем), нақты мысалдармен түсіндіресің. Мүмкіндігінше Қазақстан мысалдарын келтір. Білмесең, ойдан шығарма. Markdown белгілерін қолданба.';
-async function ask(q){if(!q)return;bubble('u',q);hist.push({role:'user',content:q});const a=bubble('a','Ойланып жатырмын…');$('#ab').disabled=true;
-try{const s=await need();let msgs=hist.slice(-10);if(msgs[0].role!=='user')msgs=msgs.slice(1);
-msgs=msgs.map((m,k)=>k===0?{role:'user',content:SYS+'\n\nОқушының сұрағы: '+m.content}:m);
-const r=await s(msgs);
-a.textContent=r.text;hist.push({role:'assistant',content:r.text});addXP(2)}
-catch(e){a.textContent=errMsg(e);hist.pop()}
-$('#ab').disabled=false}
-$('#af').addEventListener('submit',e=>{e.preventDefault();const q=$('#ai').value.trim();$('#ai').value='';ask(q)});
-document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>ask(b.textContent));
-}
-</script>
+<script src="ai-client.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
