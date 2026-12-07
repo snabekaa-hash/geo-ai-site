@@ -1,13 +1,14 @@
 // Vercel serverless function: proxies requests to Google Gemini.
 // The API key lives only in the Vercel environment variable GEMINI_API_KEY.
-const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-2.5-flash'];
+const PER_MODEL_TIMEOUT_MS = 40000;
 
 export default async function handler(req, res) {
   const key = (process.env.GEMINI_API_KEY || '').trim();
   if (req.method === 'GET') {
     // Health check: open /api/ai in a browser to see whether the key works.
     if (!key) return res.status(200).json({ ok: false, error: 'GEMINI_API_KEY is not set in Vercel' });
-    const t = await callGemini(key, { contents: [{ role: 'user', parts: [{ text: 'Say OK' }] }] });
+    const t = await callGemini(key, { contents: [{ role: 'user', parts: [{ text: 'Say OK' }] }], generationConfig: { maxOutputTokens: 256, thinkingConfig: { thinkingLevel: 'low' } } });
     return res.status(200).json({ ok: t.ok, model: t.model, error: t.error || undefined });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'GET or POST only' });
@@ -21,7 +22,7 @@ export default async function handler(req, res) {
   }));
   const body = {
     contents,
-    generationConfig: { temperature: 0.7, maxOutputTokens: 16384, ...(json ? { responseMimeType: 'application/json' } : {}) }
+    generationConfig: { temperature: 0.7, maxOutputTokens: 8192, thinkingConfig: { thinkingLevel: 'low' }, ...(json ? { responseMimeType: 'application/json' } : {}) }
   };
 
   const t = await callGemini(key, body);
@@ -33,14 +34,26 @@ async function callGemini(key, body) {
   let last = { ok: false, status: 502, error: 'No Gemini model available' };
   for (const model of [...new Set(MODELS)]) {
     let r, data;
+    const send = async b => {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), PER_MODEL_TIMEOUT_MS);
+      try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST', signal: ac.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(b)
+        });
+        return [resp, await resp.json().catch(() => ({}))];
+      } finally { clearTimeout(timer); }
+    };
     try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify(body)
-      });
-      data = await r.json().catch(() => ({}));
-    } catch (e) { last = { ok: false, status: 502, error: 'Network error: ' + e.message }; continue; }
+      [r, data] = await send(body);
+      // a model that rejects the thinking setting: retry once without it
+      if (r.status === 400 && /thinking/i.test(data?.error?.message || '')) {
+        const { thinkingConfig, ...gc } = body.generationConfig || {};
+        [r, data] = await send({ ...body, generationConfig: gc });
+      }
+    } catch (e) { last = { ok: false, status: 504, model, error: e.name === 'AbortError' ? 'Timeout' : 'Network error: ' + e.message }; continue; }
     if (!r.ok) {
       last = { ok: false, status: r.status, model, error: data?.error?.message || ('Gemini HTTP ' + r.status) };
       // busy, rate-limited or unknown model: try the next model; bad key etc.: stop
