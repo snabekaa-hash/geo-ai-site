@@ -1,6 +1,6 @@
 // Vercel serverless function: proxies requests to Google Gemini.
 // The API key lives only in the Vercel environment variable GEMINI_API_KEY.
-const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
 
 export default async function handler(req, res) {
   const key = (process.env.GEMINI_API_KEY || '').trim();
@@ -43,7 +43,8 @@ async function callGemini(key, body) {
     } catch (e) { last = { ok: false, status: 502, error: 'Network error: ' + e.message }; continue; }
     if (!r.ok) {
       last = { ok: false, status: r.status, model, error: data?.error?.message || ('Gemini HTTP ' + r.status) };
-      if (r.status === 404 || r.status === 400 && /model/i.test(last.error)) continue; // try next model
+      // busy, rate-limited or unknown model: try the next model; bad key etc.: stop
+      if (r.status === 404 || r.status === 429 || r.status >= 500 || (r.status === 400 && /model/i.test(last.error))) continue;
       return last;
     }
     const text = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
