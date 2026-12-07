@@ -1,0 +1,1 @@
+{ "name": "geo-ai-site", "private": true, "type": "module", "engines": { "node": ">=18" } }
