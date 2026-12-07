@@ -44,6 +44,7 @@ export default async function handler(req, res) {
     await save('config', cfg);
     return res.status(200).json({ ...status(), warning: t.ok ? undefined : 'Gemini қазір бос емес, бірақ кілт сақталды.' });
   }
+  if (action === 'resetScores') { await save('scores', {}); return res.status(200).json(status()); }
   if (action === 'clearKey') { delete cfg.key; delete cfg.keyAt; await save('config', cfg); return res.status(200).json(status()); }
   if (action === 'changePassword') {
     if (String(newPassword || '').length < 6) return res.status(400).json({ error: 'Құпия сөз кемінде 6 таңба болсын' });

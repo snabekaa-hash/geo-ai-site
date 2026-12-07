@@ -568,11 +568,12 @@ if (AI.admin) {
     box.innerHTML = st + `<form id="f3" class="sform"><h3>Gemini кілтін ауыстыру</h3><p class="muted">Жаңа кілтті <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> бетінен алыңыз. Сақтамас бұрын кілт тексеріледі. Кілт серверде шифрланып сақталады, оқушыларға көрінбейді.</p>
     <label class="fld">Жаңа кілт<input type="password" id="nk" autocomplete="off" required></label><button class="btn b1" id="sk">Тексеріп, сақтау</button></form>
     <form id="f4" class="sform"><h3>Құпия сөзді өзгерту</h3><label class="fld">Жаңа құпия сөз<input type="password" id="np" minlength="6" autocomplete="new-password" required></label><button class="btn b3">Өзгерту</button></form>
-    <div class="row"><button class="btn b2 bd" id="lo">Шығу</button>${s.keySource === 'settings' ? '<button class="btn b2 bd" id="ck">Vercel кілтіне қайту</button>' : ''}</div><p id="smsg"></p>`;
+    <div class="row"><button class="btn b2 bd" id="rsb">Рейтингті тазалау</button><button class="btn b2 bd" id="lo">Шығу</button>${s.keySource === 'settings' ? '<button class="btn b2 bd" id="ck">Vercel кілтіне қайту</button>' : ''}</div><p id="smsg"></p>`;
     $('#f3').onsubmit = async e => { e.preventDefault(); const b = $('#sk'); b.disabled = true; msg('Кілт тексерілуде…');
       try { const r = await AI.admin({ action: 'saveKey', password: pw, key: $('#nk').value }); view({ ...r, unlocked: true }); msg(r.warning ? 'Кілт сақталды. ' + r.warning : 'Кілт тексерілді және сақталды. ЖИ жаңа кілтпен жұмыс істейді.'); } catch (er) { msg(er.detail || 'Қате', 1); b.disabled = false; } };
     $('#f4').onsubmit = async e => { e.preventDefault(); try { const r = await AI.admin({ action: 'changePassword', password: pw, newPassword: $('#np').value }); pw = $('#np').value; view({ ...r, unlocked: true }); msg('Құпия сөз өзгертілді.'); } catch (er) { msg(er.detail || 'Қате', 1); } };
     $('#lo').onclick = () => { pw = ''; view({ ...s, unlocked: false }); };
+    $('#rsb').onclick = async () => { try { await AI.admin({ action: 'resetScores', password: pw }); renderBoard(); msg('Рейтинг тазаланды.'); } catch (er) { msg(er.detail || 'Қате', 1); } };
     const ck = $('#ck'); if (ck) ck.onclick = async () => { try { const r = await AI.admin({ action: 'clearKey', password: pw }); view({ ...r, unlocked: true }); msg('Енді Vercel баптауындағы кілт қолданылады.'); } catch (er) { msg(er.detail || 'Қате', 1); } };
   };
   AI.admin({ action: 'status' }).then(view).catch(e => { box.innerHTML = `<p class="alert bad">Баптауларды жүктеу мүмкін болмады: ${esc(e.detail || 'қате')}</p>`; });
