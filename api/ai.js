@@ -3,9 +3,15 @@
 const MODELS = [process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(500).json({ error: 'GEMINI_API_KEY is not set' });
+  const key = (process.env.GEMINI_API_KEY || '').trim();
+  if (req.method === 'GET') {
+    // Health check: open /api/ai in a browser to see whether the key works.
+    if (!key) return res.status(200).json({ ok: false, error: 'GEMINI_API_KEY is not set in Vercel' });
+    const t = await callGemini(key, { contents: [{ role: 'user', parts: [{ text: 'Say OK' }] }] });
+    return res.status(200).json({ ok: t.ok, model: t.model, error: t.error || undefined });
+  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'GET or POST only' });
+  if (!key) return res.status(500).json({ error: 'GEMINI_API_KEY is not set in Vercel' });
 
   const { messages, json } = req.body || {};
   if (!Array.isArray(messages) || !messages.length) return res.status(400).json({ error: 'messages required' });
@@ -15,20 +21,34 @@ export default async function handler(req, res) {
   }));
   const body = {
     contents,
-    generationConfig: { temperature: 0.7, maxOutputTokens: 4096, ...(json ? { responseMimeType: 'application/json' } : {}) }
+    generationConfig: { temperature: 0.7, maxOutputTokens: 16384, ...(json ? { responseMimeType: 'application/json' } : {}) }
   };
 
+  const t = await callGemini(key, body);
+  if (!t.ok) return res.status(t.status === 429 ? 429 : 502).json({ error: t.error });
+  return res.status(200).json({ text: t.text, model: t.model });
+}
+
+async function callGemini(key, body) {
+  let last = { ok: false, status: 502, error: 'No Gemini model available' };
   for (const model of [...new Set(MODELS)]) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify(body)
-    });
-    if (r.status === 404) continue; // model name not available, try the next one
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) return res.status(r.status === 429 ? 429 : 502).json({ error: data?.error?.message || 'Gemini error' });
-    const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-    return res.status(200).json({ text, model });
+    let r, data;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(body)
+      });
+      data = await r.json().catch(() => ({}));
+    } catch (e) { last = { ok: false, status: 502, error: 'Network error: ' + e.message }; continue; }
+    if (!r.ok) {
+      last = { ok: false, status: r.status, model, error: data?.error?.message || ('Gemini HTTP ' + r.status) };
+      if (r.status === 404 || r.status === 400 && /model/i.test(last.error)) continue; // try next model
+      return last;
+    }
+    const text = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+    if (!text) { last = { ok: false, status: 502, model, error: 'Empty answer (finishReason: ' + (data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || 'unknown') + ')' }; continue; }
+    return { ok: true, text, model };
   }
-  return res.status(502).json({ error: 'No Gemini model available' });
+  return last;
 }

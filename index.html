@@ -307,11 +307,11 @@ const G={quiz,clue,sort,mem};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>G[b.dataset.g]());
 
 // AI (Gemini, server-side proxy at /api/ai)
-const api=async body=>{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===429?'rate_limited':'err'};return j};
+const api=async body=>{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===429?'rate_limited':'err',detail:j.error||('HTTP '+r.status)};return j};
 const sampleFn=async(msgs,opts={})=>{const j=await api({messages:typeof msgs==='string'?[{role:'user',content:msgs}]:msgs});return{text:j.text||''}};
-sampleFn.json=async p=>{const j=await api({messages:[{role:'user',content:p}],json:true});return JSON.parse(j.text)};
+sampleFn.json=async p=>{const j=await api({messages:[{role:'user',content:p}],json:true});let t=String(j.text||'').replace(/^\s*```(?:json)?/i,'').replace(/```\s*$/,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch(e){throw{code:'bad'}}};
 const need=async()=>sampleFn;
-const errMsg=e=>e&&e.code==='rate_limited'?'Сұраныс көп болып кетті, біраздан соң қайталап көріңіз.':'ЖИ қазір қолжетімсіз. Дайын ойындар жұмыс істей береді.';
+const errMsg=e=>e&&e.code==='rate_limited'?'Сұраныс көп болып кетті, біраздан соң қайталап көріңіз.':'ЖИ қазір қолжетімсіз. Дайын ойындар жұмыс істей береді.'+(e&&e.detail?' ('+e.detail+')':'');
 
 $('#tf').addEventListener('submit',async ev=>{ev.preventDefault();const t=$('#ti').value.trim();if(!t){$('#tn').textContent='Алдымен тақырыпты жазыңыз.';return}
 const btn=$('#tb');btn.disabled=true;$('#tn').textContent='ЖИ ойындарды дайындап жатыр…';
